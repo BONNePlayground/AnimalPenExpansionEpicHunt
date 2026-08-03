@@ -1,0 +1,49 @@
+modLoader = "javafml"
+loaderVersion = "[47,)"
+#issueTrackerURL = ""
+license = "GNU GPL 3.0"
+
+[[mods]]
+modId = "animal_pen_expansion_epic_hunt"
+version = "${version}"
+displayName = "Animal Pen Expansion - Epic Hunt"
+authors = "BONNe1704"
+description = '''
+Animal Pens Expansion for Epic Hunt mod.
+'''
+logoFile = "icon.png"
+
+[[dependencies.animal_pen_expansion_epic_hunt]]
+modId = "forge"
+mandatory = true
+versionRange = "[47,)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.animal_pen_expansion_epic_hunt]]
+modId = "minecraft"
+mandatory = true
+versionRange = "[1.20.1,)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.animal_pen_expansion_epic_hunt]]
+modId = "architectury"
+mandatory = true
+versionRange = "[9.2.14,)"
+ordering = "AFTER"
+side = "BOTH"
+
+[[dependencies.animal_pen_expansion_epic_hunt]]
+modId = "animal_pen"
+mandatory = true
+versionRange = "[2.4.3,)"
+ordering = "AFTER"
+side = "BOTH"
+
+[[dependencies.animal_pen_expansion_epic_hunt]]
+modId = "epichunt"
+mandatory = true
+versionRange = "[1.4.2,)"
+ordering = "AFTER"
+side = "BOTH"
