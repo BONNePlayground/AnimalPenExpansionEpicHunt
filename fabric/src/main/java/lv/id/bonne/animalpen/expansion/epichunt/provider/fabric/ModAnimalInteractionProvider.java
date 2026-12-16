@@ -237,8 +237,10 @@ public class ModAnimalInteractionProvider extends AnimalInteractionProvider
         this.attack(writer, entity, AVIARY_ATTACK_TOOLS, bird);
         this.ambient(writer, entity, Sounds.LOON_AMBIENT.get());
 
+        // Epic Hunt partridges lay pheasant eggs.
         entity = ModEntities.PARTRIDGE_ENTITY.get();
         this.feeding(writer, entity, seeds);
+        this.eggs(writer, entity, ModLootTableRegistry.PHEASANT_EGG, ModItem.PHEASANT_EGG.get());
         this.attack(writer, entity, AVIARY_ATTACK_TOOLS, bird);
         this.ambient(writer, entity, Sounds.PARTRIDGE_AMBIENT.get());
 
