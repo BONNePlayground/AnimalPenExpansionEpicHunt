@@ -3,75 +3,70 @@ This mod is a compatibility addon that allows mobs from  Epic Hunt: Medieval Ani
 
 ## Features
 
-Every animal shows what it drops when attacked, and plays its own ambient sound.
-Other interactions are listed next to each animal:
-- **Feed**: breed animals in the container with the listed food.
-- **Milk**: fill an empty bucket with milk.
-- **Eggs**: collect laid eggs with an empty bucket.
-- **Bucket**: take a fish out into its fish bucket with a water bucket.
+Every animal shows what it drops when attacked and plays its own ambient sound. Animals that can be fed breed in the container when given their food. The other interactions are listed next to each animal.
 
 Animal Cage can pick up:
-- Deer: feed with wheat
-- Doe: feed with wheat
-- Caribou: feed with wheat
-- Roe Deer: feed with wheat
-- Yak: feed with wheat, milk
-- Highland Cow: feed with wheat, milk
-- Wisent: feed with wheat
-- Goat: feed with wheat, milk
-- Moose: feed with wheat
-- Badger: feed with wheat
-- Boar: feed with wheat
-- Lynx: feed with cod or salmon
-- Bear: no other interactions
-- Beaver: feed with wheat
-- Hare: feed with carrot, golden carrot or dandelion
-- Duck: feed with wheat seeds, eggs (duck eggs)
-- Drake: feed with wheat seeds
-- Goose: feed with wheat seeds, eggs (goose eggs)
-- Pheasant: feed with wheat seeds, eggs (pheasant eggs)
-- Quail: feed with wheat seeds, eggs (quail eggs)
-- White Stork: feed with wheat
-- Common Crane: feed with wheat
-- Owl: no other interactions
-- Great Auk: feed with wheat
-- Razorbill: feed with wheat
+- Deer: can be fed with wheat.
+- Doe: can be fed with wheat.
+- Caribou: can be fed with wheat.
+- Roe Deer: can be fed with wheat.
+- Yak: can be fed with wheat and milked with an empty bucket.
+- Highland Cow: can be fed with wheat and milked with an empty bucket.
+- Wisent: can be fed with wheat.
+- Goat: can be fed with wheat and milked with an empty bucket.
+- Moose: can be fed with wheat.
+- Badger: can be fed with wheat.
+- Boar: can be fed with wheat.
+- Lynx: can be fed with cod or salmon.
+- Bear: cannot be fed and has no other interactions.
+- Beaver: can be fed with wheat.
+- Hare: can be fed with carrots, golden carrots or dandelions.
+- Duck: can be fed with wheat seeds, and its duck eggs can be collected with an empty bucket.
+- Drake: can be fed with wheat seeds.
+- Goose: can be fed with wheat seeds, and its goose eggs can be collected with an empty bucket.
+- Pheasant: can be fed with wheat seeds, and its pheasant eggs can be collected with an empty bucket.
+- Quail: can be fed with wheat seeds, and its quail eggs can be collected with an empty bucket.
+- White Stork: can be fed with wheat.
+- Common Crane: can be fed with wheat.
+- Owl: cannot be fed and has no other interactions.
+- Great Auk: can be fed with wheat.
+- Razorbill: can be fed with wheat.
 
 Bird Catcher Pickable:
-- Duck: feed with wheat seeds, eggs (duck eggs)
-- Drake: feed with wheat seeds
-- Goose: feed with wheat seeds, eggs (goose eggs)
-- Eagle: no other interactions
-- Hawk: no other interactions
-- Kestrel: no other interactions
-- Loon: feed with wheat seeds
-- Partridge: feed with wheat seeds, eggs (pheasant eggs)
-- Pigeon: feed with wheat seeds
-- Raven: no other interactions
-- Owl: no other interactions
-- Nightingale: feed with wheat seeds
-- Bullfinch: feed with wheat seeds
+- Duck: can be fed with wheat seeds, and its duck eggs can be collected with an empty bucket.
+- Drake: can be fed with wheat seeds.
+- Goose: can be fed with wheat seeds, and its goose eggs can be collected with an empty bucket.
+- Eagle: cannot be fed and has no other interactions.
+- Hawk: cannot be fed and has no other interactions.
+- Kestrel: cannot be fed and has no other interactions.
+- Loon: can be fed with wheat seeds.
+- Partridge: can be fed with wheat seeds, and its pheasant eggs can be collected with an empty bucket.
+- Pigeon: can be fed with wheat seeds.
+- Raven: cannot be fed and has no other interactions.
+- Owl: cannot be fed and has no other interactions.
+- Nightingale: can be fed with wheat seeds.
+- Bullfinch: can be fed with wheat seeds.
 
 Water Container Pickable:
-- Bass: feed with kelp or seagrass, bucket
-- Carp: feed with wheat seeds, bucket
-- Catfish: feed with kelp or seagrass
-- Eel: feed with wheat seeds
-- Halibut: feed with kelp or seagrass, bucket
-- Herring: feed with kelp or seagrass, bucket
-- Mackerel: feed with kelp or seagrass, bucket
-- Perches: feed with kelp or seagrass, bucket
-- Pikefish: feed with kelp or seagrass, bucket
-- Pollock: feed with kelp or seagrass, bucket
-- Roach: feed with kelp or seagrass, bucket
-- Sardine: feed with kelp or seagrass, bucket
-- Sturgeon: feed with kelp or seagrass
-- Trout: feed with kelp or seagrass, bucket
-- Zander: feed with kelp or seagrass, bucket
-- Narwhal: feed with any fish
-- Whale: feed with any fish
-- Orca: feed with any fish
-- Swordfish: feed with any fish
+- Bass: can be fed with kelp or seagrass, and can be picked out with a water bucket.
+- Carp: can be fed with wheat seeds, and can be picked out with a water bucket.
+- Catfish: can be fed with kelp or seagrass.
+- Eel: can be fed with wheat seeds.
+- Halibut: can be fed with kelp or seagrass, and can be picked out with a water bucket.
+- Herring: can be fed with kelp or seagrass, and can be picked out with a water bucket.
+- Mackerel: can be fed with kelp or seagrass, and can be picked out with a water bucket.
+- Perches: can be fed with kelp or seagrass, and can be picked out with a water bucket.
+- Pikefish: can be fed with kelp or seagrass, and can be picked out with a water bucket.
+- Pollock: can be fed with kelp or seagrass, and can be picked out with a water bucket.
+- Roach: can be fed with kelp or seagrass, and can be picked out with a water bucket.
+- Sardine: can be fed with kelp or seagrass, and can be picked out with a water bucket.
+- Sturgeon: can be fed with kelp or seagrass.
+- Trout: can be fed with kelp or seagrass, and can be picked out with a water bucket.
+- Zander: can be fed with kelp or seagrass, and can be picked out with a water bucket.
+- Narwhal: can be fed with any fish.
+- Whale: can be fed with any fish.
+- Orca: can be fed with any fish.
+- Swordfish: can be fed with any fish.
 
 ## Sides:
 
