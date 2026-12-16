@@ -87,7 +87,8 @@ public class EpicHuntAnimalPenAddon implements AnimalPenAddon
 
     /**
      * Registers a bird that sits in the aviary. The displayed bird is not ticked and its flying animation is kept
-     * stopped, so the model stays in its resting pose.
+     * stopped, so the model stays in its resting pose. It is moved down onto the aviary floor: the aviary draws mobs
+     * 8/16 above the block base and its floor is at 4/16, the height animal pens use.
      */
     private static <T extends Mob> void sitting(AnimalPenClientRegistrar registrar,
         Supplier<? extends EntityType<?>> type,
@@ -100,7 +101,7 @@ public class EpicHuntAnimalPenAddon implements AnimalPenAddon
             {
                 flyAnimation.apply(mobClass.cast(mob)).stop();
             }
-        });
+        }, SITTING_OFFSET);
     }
 
 
@@ -124,6 +125,12 @@ public class EpicHuntAnimalPenAddon implements AnimalPenAddon
     {
         registrar.registerAquariumAnimation(type.get(), tickUntilStarted(mobClass, animation), offset);
     }
+
+
+    /**
+     * Moves sitting birds from the aviary's flying height down to its floor.
+     */
+    private static final float SITTING_OFFSET = -4 / 16f;
 
 
     /**
