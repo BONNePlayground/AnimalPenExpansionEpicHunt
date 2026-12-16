@@ -1,0 +1,30 @@
+{
+  "replace": false,
+  "values": [
+    "epichunt:deer",
+    "epichunt:doe",
+    "epichunt:caribou",
+    "epichunt:roe_deer",
+    "epichunt:yak",
+    "epichunt:highland_cow",
+    "epichunt:wisent",
+    "epichunt:goat",
+    "epichunt:moose",
+    "epichunt:badger",
+    "epichunt:boar",
+    "epichunt:lynx",
+    "epichunt:bear",
+    "epichunt:beaver",
+    "epichunt:hare",
+    "epichunt:duck",
+    "epichunt:drake",
+    "epichunt:goose",
+    "epichunt:pheasant",
+    "epichunt:quail",
+    "epichunt:white_stork",
+    "epichunt:common_crane",
+    "epichunt:owl",
+    "epichunt:great_auk",
+    "epichunt:razorbill"
+  ]
+}

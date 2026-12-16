@@ -1,0 +1,18 @@
+{
+  "replace": false,
+  "values": [
+    "epichunt:duck",
+    "epichunt:drake",
+    "epichunt:goose",
+    "epichunt:eagle",
+    "epichunt:hawk",
+    "epichunt:kestrel",
+    "epichunt:loon",
+    "epichunt:partridge",
+    "epichunt:pigeon",
+    "epichunt:raven",
+    "epichunt:owl",
+    "epichunt:nightingale",
+    "epichunt:bullfinch"
+  ]
+}

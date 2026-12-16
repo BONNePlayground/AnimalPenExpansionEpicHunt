@@ -20,6 +20,35 @@ sourceSets {
             exclude '**/.cache/**'
         }
     }
+
+    // Dev-only code (the `/epichunt_debug` command) lives in its own source set. Only `main` is packed into the
+    // published jar, so nothing from `src/debug` is ever released. The command itself is shared with Fabric.
+    debug {
+        java {
+            srcDir '../common/src/debug/java'
+        }
+        compileClasspath += sourceSets.main.compileClasspath + sourceSets.main.output
+        runtimeClasspath += sourceSets.main.runtimeClasspath + sourceSets.main.output
+    }
+}
+
+loom {
+    mods {
+        // Dev runs load the debug classes as part of this mod. Only `main` goes into the published jar.
+        animal_pen_expansion_epic_hunt {
+            sourceSet sourceSets.main
+            sourceSet sourceSets.debug
+        }
+    }
+
+    runs {
+        client {
+            source sourceSets.debug
+        }
+        server {
+            source sourceSets.debug
+        }
+    }
 }
 
 configurations {
@@ -47,16 +76,28 @@ dependencies {
     common(project(path: ':common', configuration: 'namedElements')) { transitive false }
     shadowBundle project(path: ':common', configuration: 'transformProductionForge')
 
-//    modRuntimeOnly "curse.maven:epic-hunt-1198111:$rootProject.epic_hunt_forge_version"
+    modRuntimeOnly files(rootProject.epicHuntForgeDevJar())
 
-    modImplementation "curse.maven:animal-pens-1206722:$rootProject.animal_pen_forge_version"
+    // Epic Hunt needs Cloth Config on Forge, but does not declare it in its mods.toml.
+    modRuntimeOnly "me.shedaniel.cloth:cloth-config-forge:$rootProject.cloth_forge_version"
+
+    // Animal Pen bundles MixinExtras with Jar-in-Jar, which Loom dev runs do not load from dependencies.
+    // Without it Animal Pen's @Local mixins fail in dev. Released jars are not affected.
+    runtimeOnly "io.github.llamalad7:mixinextras-forge:0.5.4"
+
+    modImplementation rootProject.animalPenDependency('forge')
 }
 
 processResources {
-    inputs.property 'version', project.version
+    var replaceProperties = [
+        version               : project.version,
+        animal_pen_min_version: rootProject.animal_pen_min_version
+    ]
+
+    inputs.properties replaceProperties
 
     filesMatching('META-INF/mods.toml') {
-        expand version: project.version
+        expand replaceProperties
     }
 }
 

@@ -1,0 +1,107 @@
+//
+// Created by BONNe
+// Copyright - 2026
+//
+
+
+package lv.id.bonne.animalpen.expansion.epichunt;
+
+
+import java.util.function.Function;
+import java.util.function.Supplier;
+
+import lv.id.bonne.animalpen.api.AnimalPenAddon;
+import lv.id.bonne.animalpen.api.AnimalPenClientRegistrar;
+import lv.id.bonne.animalpen.api.AnimalPenPlugin;
+import lv.id.bonne.animalpen.api.MobDisplayAnimator;
+import net.epichunt.entity.ModEntities;
+import net.epichunt.entity.animals.aerial.*;
+import net.epichunt.entity.animals.aquatic.*;
+import net.epichunt.entity.animals.fish.*;
+import net.epichunt.entity.animals.*;
+import net.minecraft.world.entity.AnimationState;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.Mob;
+
+
+/**
+ * Animal Pen addon entry point. Animal Pen finds it by the {@link AnimalPenPlugin} annotation on Forge
+ * and by the {@code animal_pen} entrypoint on Fabric.
+ */
+@AnimalPenPlugin
+public class EpicHuntAnimalPenAddon implements AnimalPenAddon
+{
+    @Override
+    public void registerClient(AnimalPenClientRegistrar registrar)
+    {
+        // Birds start their flying animation, so they fly in the aviary.
+        aviary(registrar, ModEntities.DUCK_ENTITY, DuckEntity.class, bird -> bird.flyAnimationState);
+        aviary(registrar, ModEntities.DRAKE_ENTITY, DrakeEntity.class, bird -> bird.flyAnimationState);
+        aviary(registrar, ModEntities.GOOSE_ENTITY, GooseEntity.class, bird -> bird.flyAnimationState);
+        aviary(registrar, ModEntities.EAGLE_ENTITY, EagleEntity.class, bird -> bird.flyAnimationState);
+        aviary(registrar, ModEntities.HAWK_ENTITY, HawkEntity.class, bird -> bird.flyAnimationState);
+        aviary(registrar, ModEntities.KESTREL_ENTITY, KestrelEntity.class, bird -> bird.flyAnimationState);
+        aviary(registrar, ModEntities.LOON_ENTITY, LoonEntity.class, bird -> bird.flyAnimationState);
+        aviary(registrar, ModEntities.PARTRIDGE_ENTITY, PartridgeEntity.class, bird -> bird.flyAnimationState);
+        aviary(registrar, ModEntities.PIGEON_ENTITY, PigeonEntity.class, bird -> bird.flyAnimationState);
+        aviary(registrar, ModEntities.RAVEN_ENTITY, RavenEntity.class, bird -> bird.flyAnimationState);
+        aviary(registrar, ModEntities.OWL_ENTITY, OwlEntity.class, bird -> bird.flyAnimationState);
+        aviary(registrar, ModEntities.NIGHTINGALE_ENTITY, NightingaleEntity.class, bird -> bird.flyAnimationState);
+        aviary(registrar, ModEntities.BULLFINCH_ENTITY, BullfinchEntity.class, bird -> bird.flyAnimationState);
+
+        // Fish start their idle (swimming) animation in the aquarium.
+        aquarium(registrar, ModEntities.BASS_ENTITY, BassEntity.class, fish -> fish.idleAnimationState);
+        aquarium(registrar, ModEntities.CARP_ENTITY, CarpEntity.class, fish -> fish.idleAnimationState);
+        aquarium(registrar, ModEntities.CATFISH_ENTITY, CatfishEntity.class, fish -> fish.idleAnimationState);
+        aquarium(registrar, ModEntities.EEL_ENTITY, EelEntity.class, fish -> fish.idleAnimationState);
+        aquarium(registrar, ModEntities.HALIBUT_ENTITY, HalibutEntity.class, fish -> fish.idleAnimationState);
+        aquarium(registrar, ModEntities.HERRING_ENTITY, HerringEntity.class, fish -> fish.idleAnimationState);
+        aquarium(registrar, ModEntities.MACKEREL_ENTITY, MackerelEntity.class, fish -> fish.idleAnimationState);
+        aquarium(registrar, ModEntities.PERCHES_ENTITY, PerchesEntity.class, fish -> fish.idleAnimationState);
+        aquarium(registrar, ModEntities.PIKEFISH_ENTITY, PikefishEntity.class, fish -> fish.idleAnimationState);
+        aquarium(registrar, ModEntities.POLLOCK_ENTITY, PollockEntity.class, fish -> fish.idleAnimationState);
+        aquarium(registrar, ModEntities.ROACH_ENTITY, RoachEntity.class, fish -> fish.idleAnimationState);
+        aquarium(registrar, ModEntities.SARDINE_ENTITY, SardineEntity.class, fish -> fish.idleAnimationState);
+        aquarium(registrar, ModEntities.STURGEON_ENTITY, SturgeonEntity.class, fish -> fish.idleAnimationState);
+        aquarium(registrar, ModEntities.TROUT_ENTITY, TroutEntity.class, fish -> fish.idleAnimationState);
+        aquarium(registrar, ModEntities.ZANDER_ENTITY, ZanderEntity.class, fish -> fish.idleAnimationState);
+        aquarium(registrar, ModEntities.NARWHAL_ENTITY, NarwhalEntity.class, fish -> fish.idleAnimationState);
+        aquarium(registrar, ModEntities.WHALE_ENTITY, WhaleEntity.class, fish -> fish.idleAnimationState);
+        aquarium(registrar, ModEntities.ORCA_ENTITY, OrcaEntity.class, fish -> fish.idleAnimationState);
+        aquarium(registrar, ModEntities.SWORDFISH_ENTITY, SwordfishEntity.class, fish -> fish.idleAnimationState);
+    }
+
+
+    private static <T extends Mob> void aviary(AnimalPenClientRegistrar registrar,
+        Supplier<? extends EntityType<?>> type,
+        Class<T> mobClass,
+        Function<T, AnimationState> animation)
+    {
+        registrar.registerAviaryAnimation(type.get(), tickUntilStarted(mobClass, animation));
+    }
+
+
+    private static <T extends Mob> void aquarium(AnimalPenClientRegistrar registrar,
+        Supplier<? extends EntityType<?>> type,
+        Class<T> mobClass,
+        Function<T, AnimationState> animation)
+    {
+        registrar.registerAquariumAnimation(type.get(), tickUntilStarted(mobClass, animation));
+    }
+
+
+    /**
+     * Ticks the mob until it starts the given animation. Epic Hunt mobs start their animations in their own tick.
+     */
+    private static <T extends Mob> MobDisplayAnimator tickUntilStarted(Class<T> mobClass,
+        Function<T, AnimationState> animation)
+    {
+        return mob ->
+        {
+            if (mobClass.isInstance(mob) && !animation.apply(mobClass.cast(mob)).isStarted())
+            {
+                mob.tick();
+            }
+        };
+    }
+}

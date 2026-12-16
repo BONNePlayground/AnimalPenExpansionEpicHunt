@@ -1,0 +1,18 @@
+{
+  "entity": "epichunt:whale",
+  "required_mods": [
+    "epichunt"
+  ],
+  "interactions": [
+    {
+      "id": "ambient",
+      "cooldown": {
+        "type": "random",
+        "min": 1200,
+        "max": 6000
+      },
+      "sound": "epichunt:whale_ambient",
+      "ordering": 90
+    }
+  ]
+}

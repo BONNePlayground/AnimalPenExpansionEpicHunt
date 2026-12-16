@@ -37,7 +37,7 @@ side = "BOTH"
 [[dependencies.animal_pen_expansion_epic_hunt]]
 modId = "animal_pen"
 mandatory = true
-versionRange = "[2.4.3,)"
+versionRange = "[${animal_pen_min_version},)"
 ordering = "AFTER"
 side = "BOTH"
 

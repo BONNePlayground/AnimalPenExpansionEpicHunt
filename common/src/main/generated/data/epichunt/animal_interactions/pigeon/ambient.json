@@ -1,0 +1,18 @@
+{
+  "entity": "epichunt:pigeon",
+  "required_mods": [
+    "epichunt"
+  ],
+  "interactions": [
+    {
+      "id": "ambient",
+      "cooldown": {
+        "type": "random",
+        "min": 1200,
+        "max": 6000
+      },
+      "sound": "epichunt:pigeon_ambient",
+      "ordering": 90
+    }
+  ]
+}

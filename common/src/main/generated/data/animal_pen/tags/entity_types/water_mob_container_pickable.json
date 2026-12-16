@@ -1,0 +1,24 @@
+{
+  "replace": false,
+  "values": [
+    "epichunt:bass",
+    "epichunt:carp",
+    "epichunt:catfish",
+    "epichunt:eel",
+    "epichunt:halibut",
+    "epichunt:herring",
+    "epichunt:mackerel",
+    "epichunt:perches",
+    "epichunt:pikefish",
+    "epichunt:pollock",
+    "epichunt:roach",
+    "epichunt:sardine",
+    "epichunt:sturgeon",
+    "epichunt:trout",
+    "epichunt:zander",
+    "epichunt:narwhal",
+    "epichunt:whale",
+    "epichunt:orca",
+    "epichunt:swordfish"
+  ]
+}

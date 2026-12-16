@@ -13,6 +13,58 @@ allprojects {
     version = rootProject.mod_version
 }
 
+/**
+ * Animal Pen dependency for the given loader: the unpublished build from ./libs while
+ * animal_pens_local_<loader> is set, otherwise the CurseForge file.
+ */
+ext.animalPenDependency = { String loader ->
+    def local = rootProject.findProperty("animal_pens_local_${loader}")
+    // flatDir resolves <name>-<version>.jar from ./libs.
+    return local ? local : "curse.maven:animal-pens-1206722:${rootProject.property("animal_pen_${loader}_version")}"
+}
+
+// Used only to resolve the Epic Hunt Forge jar below. Loom projects cannot resolve dependencies this early.
+repositories {
+    maven {
+        url "https://cursemaven.com"
+        content {
+            includeGroup "curse.maven"
+        }
+    }
+}
+
+/**
+ * The Epic Hunt Forge jar ships an Architectury access widener (architectury.common.json) in the `srg` namespace,
+ * which Loom cannot remap. Forge itself ignores the file, so the Forge dev runtime uses a copy without it.
+ */
+ext.epicHuntForgeDevJar = {
+    // Kept outside build/, so `clean` does not delete it after it was resolved for this build.
+    def stripped = file(".gradle/epic-hunt-dev/epic-hunt-forge-${epic_hunt_forge_version}.jar")
+
+    if (!stripped.exists()) {
+        def original = configurations.detachedConfiguration(
+            dependencies.create("curse.maven:epic-hunt-1198111:${epic_hunt_forge_version}")).
+            setTransitive(false).
+            singleFile
+
+        stripped.parentFile.mkdirs()
+
+        new java.util.zip.ZipFile(original).withCloseable { input ->
+            new java.util.zip.ZipOutputStream(new FileOutputStream(stripped)).withCloseable { output ->
+                input.entries().each { entry ->
+                    if (entry.name != 'architectury.common.json' && !entry.name.endsWith('.accesswidener')) {
+                        output.putNextEntry(new java.util.zip.ZipEntry(entry.name))
+                        input.getInputStream(entry).withCloseable { output << it }
+                        output.closeEntry()
+                    }
+                }
+            }
+        }
+    }
+
+    return stripped
+}
+
 subprojects {
     apply plugin: 'dev.architectury.loom'
     apply plugin: 'architectury-plugin'
@@ -29,6 +81,12 @@ subprojects {
         // Loom adds the essential maven repositories to download Minecraft and libraries from automatically.
         // See https://docs.gradle.org/current/userguide/declaring_repositories.html
         // for more information about repositories.
+
+        // Local mod jars, e.g. unpublished Animal Pen builds (see animal_pens_local_* in gradle.properties).
+        flatDir {
+            dir rootProject.file('libs')
+        }
+
         maven {
             url "https://cursemaven.com"
             content {

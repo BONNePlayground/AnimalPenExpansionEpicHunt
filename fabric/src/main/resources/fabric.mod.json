@@ -17,8 +17,8 @@
     "fabric-datagen": [
       "lv.id.bonne.animalpen.expansion.epichunt.provider.fabric.EpicHuntExpansionFabricDataGen"
     ],
-    "client": [
-      "lv.id.bonne.animalpen.expansion.epichunt.client.fabric.EpicHuntExpansionFabricClient"
+    "animal_pen": [
+      "lv.id.bonne.animalpen.expansion.epichunt.EpicHuntAnimalPenAddon"
     ]
   },
   "mixins": [
@@ -29,7 +29,7 @@
     "minecraft": "~1.20.1",
     "java": ">=17"
     ,"architectury": ">=9.2.14"
-    ,"animal_pen": ">=2.4.3"
+    ,"animal_pen": ">=${animal_pen_min_version}"
     ,"epichunt": [">=1.4.2"]
   },
   "suggests": {
