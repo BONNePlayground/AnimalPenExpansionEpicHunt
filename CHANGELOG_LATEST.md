@@ -6,4 +6,6 @@ Update to Animal Pens 2.6.0. Requires Animal Pens 2.6.0.
 - Interactions are ordered like vanilla animals: feeding, products, attack, ambient sound.
 - Each interaction is in its own file (`animal_interactions/<entity>/<interaction>.json`), so datapacks can override a single interaction.
 - Mob animations in aviaries and aquariums are registered through the Animal Pen addon API.
+- Owls, geese, ducks, drakes, bullfinches, loons, nightingales, partridges and pigeons sit in the aviary instead of flying.
+- Whales and orcas are moved down by 6/16 of a block and narwhals by 4/16 in the aquarium.
 - Added a dev-only `/epichunt_debug build|clear` command that places every Epic Hunt animal in its pen, aquarium or aviary. It is not included in the released jar.

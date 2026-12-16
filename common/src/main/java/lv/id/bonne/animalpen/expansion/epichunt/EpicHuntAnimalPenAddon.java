@@ -34,20 +34,22 @@ public class EpicHuntAnimalPenAddon implements AnimalPenAddon
     @Override
     public void registerClient(AnimalPenClientRegistrar registrar)
     {
-        // Birds start their flying animation, so they fly in the aviary.
-        aviary(registrar, ModEntities.DUCK_ENTITY, DuckEntity.class, bird -> bird.flyAnimationState);
-        aviary(registrar, ModEntities.DRAKE_ENTITY, DrakeEntity.class, bird -> bird.flyAnimationState);
-        aviary(registrar, ModEntities.GOOSE_ENTITY, GooseEntity.class, bird -> bird.flyAnimationState);
+        // Birds of prey and ravens start their flying animation, so they fly in the aviary.
         aviary(registrar, ModEntities.EAGLE_ENTITY, EagleEntity.class, bird -> bird.flyAnimationState);
         aviary(registrar, ModEntities.HAWK_ENTITY, HawkEntity.class, bird -> bird.flyAnimationState);
         aviary(registrar, ModEntities.KESTREL_ENTITY, KestrelEntity.class, bird -> bird.flyAnimationState);
-        aviary(registrar, ModEntities.LOON_ENTITY, LoonEntity.class, bird -> bird.flyAnimationState);
-        aviary(registrar, ModEntities.PARTRIDGE_ENTITY, PartridgeEntity.class, bird -> bird.flyAnimationState);
-        aviary(registrar, ModEntities.PIGEON_ENTITY, PigeonEntity.class, bird -> bird.flyAnimationState);
         aviary(registrar, ModEntities.RAVEN_ENTITY, RavenEntity.class, bird -> bird.flyAnimationState);
-        aviary(registrar, ModEntities.OWL_ENTITY, OwlEntity.class, bird -> bird.flyAnimationState);
-        aviary(registrar, ModEntities.NIGHTINGALE_ENTITY, NightingaleEntity.class, bird -> bird.flyAnimationState);
-        aviary(registrar, ModEntities.BULLFINCH_ENTITY, BullfinchEntity.class, bird -> bird.flyAnimationState);
+
+        // Other birds sit in the aviary.
+        sitting(registrar, ModEntities.OWL_ENTITY, OwlEntity.class, bird -> bird.flyAnimationState);
+        sitting(registrar, ModEntities.GOOSE_ENTITY, GooseEntity.class, bird -> bird.flyAnimationState);
+        sitting(registrar, ModEntities.DUCK_ENTITY, DuckEntity.class, bird -> bird.flyAnimationState);
+        sitting(registrar, ModEntities.DRAKE_ENTITY, DrakeEntity.class, bird -> bird.flyAnimationState);
+        sitting(registrar, ModEntities.BULLFINCH_ENTITY, BullfinchEntity.class, bird -> bird.flyAnimationState);
+        sitting(registrar, ModEntities.LOON_ENTITY, LoonEntity.class, bird -> bird.flyAnimationState);
+        sitting(registrar, ModEntities.NIGHTINGALE_ENTITY, NightingaleEntity.class, bird -> bird.flyAnimationState);
+        sitting(registrar, ModEntities.PARTRIDGE_ENTITY, PartridgeEntity.class, bird -> bird.flyAnimationState);
+        sitting(registrar, ModEntities.PIGEON_ENTITY, PigeonEntity.class, bird -> bird.flyAnimationState);
 
         // Fish start their idle (swimming) animation in the aquarium.
         aquarium(registrar, ModEntities.BASS_ENTITY, BassEntity.class, fish -> fish.idleAnimationState);
@@ -65,10 +67,12 @@ public class EpicHuntAnimalPenAddon implements AnimalPenAddon
         aquarium(registrar, ModEntities.STURGEON_ENTITY, SturgeonEntity.class, fish -> fish.idleAnimationState);
         aquarium(registrar, ModEntities.TROUT_ENTITY, TroutEntity.class, fish -> fish.idleAnimationState);
         aquarium(registrar, ModEntities.ZANDER_ENTITY, ZanderEntity.class, fish -> fish.idleAnimationState);
-        aquarium(registrar, ModEntities.NARWHAL_ENTITY, NarwhalEntity.class, fish -> fish.idleAnimationState);
-        aquarium(registrar, ModEntities.WHALE_ENTITY, WhaleEntity.class, fish -> fish.idleAnimationState);
-        aquarium(registrar, ModEntities.ORCA_ENTITY, OrcaEntity.class, fish -> fish.idleAnimationState);
         aquarium(registrar, ModEntities.SWORDFISH_ENTITY, SwordfishEntity.class, fish -> fish.idleAnimationState);
+
+        // Large sea mammals are moved down in the aquarium.
+        aquarium(registrar, ModEntities.NARWHAL_ENTITY, NarwhalEntity.class, fish -> fish.idleAnimationState, -4 / 16f);
+        aquarium(registrar, ModEntities.WHALE_ENTITY, WhaleEntity.class, fish -> fish.idleAnimationState, -6 / 16f);
+        aquarium(registrar, ModEntities.ORCA_ENTITY, OrcaEntity.class, fish -> fish.idleAnimationState, -6 / 16f);
     }
 
 
@@ -81,12 +85,44 @@ public class EpicHuntAnimalPenAddon implements AnimalPenAddon
     }
 
 
+    /**
+     * Registers a bird that sits in the aviary. The displayed bird is not ticked and its flying animation is kept
+     * stopped, so the model stays in its resting pose.
+     */
+    private static <T extends Mob> void sitting(AnimalPenClientRegistrar registrar,
+        Supplier<? extends EntityType<?>> type,
+        Class<T> mobClass,
+        Function<T, AnimationState> flyAnimation)
+    {
+        registrar.registerAviaryAnimation(type.get(), mob ->
+        {
+            if (mobClass.isInstance(mob))
+            {
+                flyAnimation.apply(mobClass.cast(mob)).stop();
+            }
+        });
+    }
+
+
     private static <T extends Mob> void aquarium(AnimalPenClientRegistrar registrar,
         Supplier<? extends EntityType<?>> type,
         Class<T> mobClass,
         Function<T, AnimationState> animation)
     {
-        registrar.registerAquariumAnimation(type.get(), tickUntilStarted(mobClass, animation));
+        aquarium(registrar, type, mobClass, animation, 0.0f);
+    }
+
+
+    /**
+     * @param offset Vertical display offset in blocks; negative moves the mob down.
+     */
+    private static <T extends Mob> void aquarium(AnimalPenClientRegistrar registrar,
+        Supplier<? extends EntityType<?>> type,
+        Class<T> mobClass,
+        Function<T, AnimationState> animation,
+        float offset)
+    {
+        registrar.registerAquariumAnimation(type.get(), tickUntilStarted(mobClass, animation), offset);
     }
 
 
