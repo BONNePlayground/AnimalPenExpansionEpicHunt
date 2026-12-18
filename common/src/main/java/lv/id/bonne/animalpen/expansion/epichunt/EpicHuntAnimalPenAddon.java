@@ -50,6 +50,14 @@ public class EpicHuntAnimalPenAddon implements AnimalPenAddon
         sitting(registrar, ModEntities.NIGHTINGALE_ENTITY, NightingaleEntity.class, bird -> bird.flyAnimationState);
         sitting(registrar, ModEntities.PARTRIDGE_ENTITY, PartridgeEntity.class, bird -> bird.flyAnimationState);
         sitting(registrar, ModEntities.PIGEON_ENTITY, PigeonEntity.class, bird -> bird.flyAnimationState);
+        sitting(registrar, ModEntities.PHEASANT_ENTITY, PheasantEntity.class, bird -> bird.flyAnimationState);
+        sitting(registrar, ModEntities.QUAIL_ENTITY, QuailEntity.class, bird -> bird.flyAnimationState);
+
+        // Ground birds have no flying animation. They only need to be moved down onto the aviary floor.
+        grounded(registrar, ModEntities.WHITE_STORK_ENTITY);
+        grounded(registrar, ModEntities.COMMON_CRANE_ENTITY);
+        grounded(registrar, ModEntities.GREAT_AUK_ENTITY);
+        grounded(registrar, ModEntities.RAZORBILL_ENTITY);
 
         // Fish start their idle (swimming) animation in the aquarium.
         aquarium(registrar, ModEntities.BASS_ENTITY, BassEntity.class, fish -> fish.idleAnimationState);
@@ -102,6 +110,16 @@ public class EpicHuntAnimalPenAddon implements AnimalPenAddon
                 flyAnimation.apply(mobClass.cast(mob)).stop();
             }
         }, SITTING_OFFSET);
+    }
+
+
+    /**
+     * Registers a bird without a flying animation. It is shown in its resting pose on the aviary floor, like
+     * {@link #sitting} birds.
+     */
+    private static void grounded(AnimalPenClientRegistrar registrar, Supplier<? extends EntityType<?>> type)
+    {
+        registrar.registerAviaryAnimation(type.get(), mob -> {}, SITTING_OFFSET);
     }
 
 

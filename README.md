@@ -46,6 +46,12 @@ Bird Catcher Pickable:
 - Owl: cannot be fed and has no other interactions.
 - Nightingale: can be fed with wheat seeds.
 - Bullfinch: can be fed with wheat seeds.
+- Pheasant: can be fed with wheat seeds, and its pheasant eggs can be collected with an empty bucket.
+- Quail: can be fed with wheat seeds, and its quail eggs can be collected with an empty bucket.
+- White Stork: can be fed with wheat.
+- Common Crane: can be fed with wheat.
+- Great Auk: can be fed with wheat.
+- Razorbill: can be fed with wheat.
 
 Water Container Pickable:
 - Bass: can be fed with kelp or seagrass, and can be picked out with a water bucket.

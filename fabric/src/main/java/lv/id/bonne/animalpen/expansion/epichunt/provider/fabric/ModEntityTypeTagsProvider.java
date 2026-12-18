@@ -68,7 +68,13 @@ public class ModEntityTypeTagsProvider extends FabricTagProvider.EntityTypeTagPr
             add(ModEntities.RAVEN_ENTITY.get().builtInRegistryHolder().key()).
             add(ModEntities.OWL_ENTITY.get().builtInRegistryHolder().key()).
             add(ModEntities.NIGHTINGALE_ENTITY.get().builtInRegistryHolder().key()).
-            add(ModEntities.BULLFINCH_ENTITY.get().builtInRegistryHolder().key());
+            add(ModEntities.BULLFINCH_ENTITY.get().builtInRegistryHolder().key()).
+            add(ModEntities.PHEASANT_ENTITY.get().builtInRegistryHolder().key()).
+            add(ModEntities.QUAIL_ENTITY.get().builtInRegistryHolder().key()).
+            add(ModEntities.WHITE_STORK_ENTITY.get().builtInRegistryHolder().key()).
+            add(ModEntities.COMMON_CRANE_ENTITY.get().builtInRegistryHolder().key()).
+            add(ModEntities.GREAT_AUK_ENTITY.get().builtInRegistryHolder().key()).
+            add(ModEntities.RAZORBILL_ENTITY.get().builtInRegistryHolder().key());
 
         this.tag(AnimalPenTags.WATER_MOB_CONTAINER_PICKABLE).
             add(ModEntities.BASS_ENTITY.get().builtInRegistryHolder().key()).
