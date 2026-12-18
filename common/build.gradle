@@ -11,5 +11,5 @@ dependencies {
     modImplementation "dev.architectury:architectury:$rootProject.architectury_api_version"
 
     modCompileOnly "curse.maven:epic-hunt-1198111:$rootProject.epic_hunt_fabric_version"
-    modCompileOnly rootProject.animalPenDependency('fabric')
+    modCompileOnly "curse.maven:animal-pens-1206722:$rootProject.animal_pen_fabric_version"
 }

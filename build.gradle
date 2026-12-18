@@ -2,6 +2,8 @@ plugins {
     id 'dev.architectury.loom' version '1.9-SNAPSHOT' apply false
     id 'architectury-plugin' version '3.4-SNAPSHOT'
     id 'com.github.johnrengelman.shadow' version '8.1.1' apply false
+    id 'net.darkhax.curseforgegradle' version '1.1.26' apply false
+    id 'com.github.breadmoirai.github-release' version '2.5.2'
 }
 
 architectury {
@@ -11,16 +13,6 @@ architectury {
 allprojects {
     group = rootProject.maven_group
     version = rootProject.mod_version
-}
-
-/**
- * Animal Pen dependency for the given loader: the unpublished build from ./libs while
- * animal_pens_local_<loader> is set, otherwise the CurseForge file.
- */
-ext.animalPenDependency = { String loader ->
-    def local = rootProject.findProperty("animal_pens_local_${loader}")
-    // flatDir resolves <name>-<version>.jar from ./libs.
-    return local ? local : "curse.maven:animal-pens-1206722:${rootProject.property("animal_pen_${loader}_version")}"
 }
 
 // Used only to resolve the Epic Hunt Forge jar below. Loom projects cannot resolve dependencies this early.
@@ -81,12 +73,6 @@ subprojects {
         // Loom adds the essential maven repositories to download Minecraft and libraries from automatically.
         // See https://docs.gradle.org/current/userguide/declaring_repositories.html
         // for more information about repositories.
-
-        // Local mod jars, e.g. unpublished Animal Pen builds (see animal_pens_local_* in gradle.properties).
-        flatDir {
-            dir rootProject.file('libs')
-        }
-
         maven {
             url "https://cursemaven.com"
             content {
@@ -140,4 +126,24 @@ subprojects {
             // retrieving dependencies.
         }
     }
+}
+
+githubRelease {
+    token = System.getenv("GITHUB_TOKEN") ?: ""
+    owner = "BONNePlayground"
+    repo = "AnimalPenExpansionEpicHunt"
+    tagName = "${mod_version}-${minecraft_version}"
+    targetCommitish = "master"
+    releaseName = "${mod_version} (${minecraft_version})"
+    body = file("CHANGELOG_LATEST.md").text
+    draft = false
+    prerelease = false
+    allowUploadToExisting = false
+    overwrite = false
+    // Built by :fabric:generateDatapack.
+    releaseAssets.from(project(':fabric').layout.buildDirectory.file("datapack/${archives_name}-datapack-${mod_version}.zip"))
+}
+
+tasks.named('githubRelease') {
+    dependsOn(':fabric:generateDatapack')
 }

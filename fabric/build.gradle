@@ -1,5 +1,6 @@
 plugins {
     id 'com.github.johnrengelman.shadow'
+    id 'net.darkhax.curseforgegradle'
 }
 
 architectury {
@@ -89,7 +90,7 @@ dependencies {
         exclude(group: "net.fabricmc", module: "fabric-loader")
     }
 
-    modImplementation (rootProject.animalPenDependency('fabric')) {
+    modImplementation ("curse.maven:animal-pens-1206722:$rootProject.animal_pen_fabric_version") {
         exclude(group: "net.fabricmc", module: "fabric-api")
         exclude(group: "net.fabricmc", module: "fabric-loader")
     }
@@ -164,3 +165,36 @@ tasks.register("generateDatapack", Zip) {
 }
 
 tasks.named("build") { dependsOn("generateDatapack") }
+
+// ─── Publishing ─────────────────────────────────────────────────────────────
+
+import net.darkhax.curseforgegradle.TaskPublishCurseForge
+
+tasks.register('curseforge', TaskPublishCurseForge) {
+    dependsOn(remapJar)
+    apiToken = System.getenv("CURSEFORGE_TOKEN")
+
+    doFirst {
+        if (!rootProject.curseforge_project_id) {
+            throw new GradleException("Set curseforge_project_id in gradle.properties.")
+        }
+    }
+
+    def mainFile = upload((rootProject.curseforge_project_id ?: "0") as int, remapJar)
+
+    mainFile.displayName = "${rootProject.archives_name}-fabric-${rootProject.minecraft_version}-${rootProject.mod_version}"
+    mainFile.changelog = rootProject.file("CHANGELOG_LATEST.md").text
+    mainFile.changelogType = 'markdown'
+    mainFile.releaseType = 'release'
+
+    mainFile.addGameVersion("1.20.1")
+    mainFile.addModLoader("Fabric")
+    mainFile.addJavaVersion("Java 17")
+    mainFile.addEnvironment("Server", "Client")
+
+    // Required dependencies
+    mainFile.addRequirement("fabric-api")
+    mainFile.addRequirement("architectury-api")
+    mainFile.addRequirement("animal-pens")
+    mainFile.addRequirement("epic-hunt")
+}

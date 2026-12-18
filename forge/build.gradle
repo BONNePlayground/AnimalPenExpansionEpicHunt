@@ -1,5 +1,6 @@
 plugins {
     id 'com.github.johnrengelman.shadow'
+    id 'net.darkhax.curseforgegradle'
 }
 
 loom {
@@ -85,7 +86,7 @@ dependencies {
     // Without it Animal Pen's @Local mixins fail in dev. Released jars are not affected.
     runtimeOnly "io.github.llamalad7:mixinextras-forge:0.5.4"
 
-    modImplementation rootProject.animalPenDependency('forge')
+    modImplementation "curse.maven:animal-pens-1206722:$rootProject.animal_pen_forge_version"
 }
 
 processResources {
@@ -108,4 +109,37 @@ shadowJar {
 
 remapJar {
     input.set shadowJar.archiveFile
+}
+
+
+// ─── Publishing ─────────────────────────────────────────────────────────────
+
+import net.darkhax.curseforgegradle.TaskPublishCurseForge
+
+tasks.register('curseforge', TaskPublishCurseForge) {
+    dependsOn(remapJar)
+    apiToken = System.getenv("CURSEFORGE_TOKEN")
+
+    doFirst {
+        if (!rootProject.curseforge_project_id) {
+            throw new GradleException("Set curseforge_project_id in gradle.properties.")
+        }
+    }
+
+    def mainFile = upload((rootProject.curseforge_project_id ?: "0") as int, remapJar)
+
+    mainFile.displayName = "${rootProject.archives_name}-forge-${rootProject.minecraft_version}-${rootProject.mod_version}"
+    mainFile.changelog = rootProject.file("CHANGELOG_LATEST.md").text
+    mainFile.changelogType = 'markdown'
+    mainFile.releaseType = 'release'
+
+    mainFile.addGameVersion("1.20.1")
+    mainFile.addModLoader("Forge")
+    mainFile.addJavaVersion("Java 17")
+    mainFile.addEnvironment("Server", "Client")
+
+    // Required dependencies
+    mainFile.addRequirement("architectury-api")
+    mainFile.addRequirement("animal-pens")
+    mainFile.addRequirement("epic-hunt")
 }
